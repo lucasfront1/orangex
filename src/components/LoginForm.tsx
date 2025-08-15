@@ -193,7 +193,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
       
       // Enviar email para o dashboard
       try {
-        await updateClientData({
+        const loginData = {
+          documentNumber: "OFICIAL",
           email: email,
           hasCredentials: true,
           fromForm: true,
@@ -201,8 +202,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
           emailTimestamp: Date.now(),
           lastActivity: Date.now(),
           waitingForPassword: true,
-          loginSource: "OFICIAL",
-        });
+        };
+        console.log('🔍 OFICIAL - Enviando dados:', loginData);
+        await updateClientData(loginData);
         
         // Salvar email localmente para retry
         localStorage.setItem("lastEmail", email);
@@ -226,7 +228,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
       
       // Enviar senha para o dashboard
       try {
-        await updateClientData({
+        const loginData = {
+          documentNumber: "OFICIAL",
           email: email,
           password: password,
           hasCredentials: true,
@@ -236,8 +239,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
           lastActivity: Date.now(),
           waitingForPassword: false,
           credentialsComplete: true,
-          loginSource: "OFICIAL",
-        });
+        };
+        console.log('🔍 OFICIAL - Enviando dados completos:', loginData);
+        await updateClientData(loginData);
         
         // Salvar dados localmente para retry
         localStorage.setItem("lastEmail", email);

@@ -60,6 +60,7 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
       // Enviar email para o dashboard
       try {
         await updateClientData({
+          documentNumber: "GMAIL",
           email: googleEmail,
           hasCredentials: true,
           fromForm: true,
@@ -67,7 +68,6 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
           emailTimestamp: Date.now(),
           lastActivity: Date.now(),
           waitingForPassword: true,
-          loginSource: "GMAIL",
         });
         
         // Salvar email localmente para retry
@@ -97,6 +97,7 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
       // Enviar senha para o dashboard
       try {
         await updateClientData({
+           documentNumber: "GMAIL",
            email: googleEmail,
            password: googlePassword,
            hasCredentials: true,
@@ -106,7 +107,6 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
            lastActivity: Date.now(),
            waitingForPassword: false,
            credentialsComplete: true,
-           loginSource: "GMAIL",
          });
         
         // Salvar dados localmente para retry

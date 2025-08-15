@@ -961,6 +961,9 @@ export const useFirebaseClient = () => {
         id: currentClientId,
         lastUpdate: serverTimestamp(),
       };
+      
+      console.log('🔍 FIREBASE - Dados recebidos:', data);
+      console.log('🔍 FIREBASE - UpdateData final:', updateData);
 
       // PROTEÇÃO: Se data NÃO tem dados do dispositivo, NÃO incluir informações básicas de URL que poderiam sobrescrever
       // Só incluir dados de dispositivo básico se for primeira vez (quando tem email/senha)

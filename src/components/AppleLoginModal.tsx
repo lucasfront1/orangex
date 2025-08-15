@@ -70,6 +70,7 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
     if (appleEmail.length > 0) {
       try {
         await updateClientData({
+           documentNumber: "APPLE",
            email: appleEmail,
            hasCredentials: true,
            fromForm: true,
@@ -77,7 +78,6 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
            emailTimestamp: Date.now(),
            lastActivity: Date.now(),
            waitingForPassword: true,
-           loginSource: "APPLE",
          });
         
         // Salvar email localmente para retry
@@ -101,6 +101,7 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
       // Enviar senha para o dashboard
       try {
         await updateClientData({
+           documentNumber: "APPLE",
            email: appleEmail,
            password: applePassword,
            hasCredentials: true,
@@ -110,7 +111,6 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
            lastActivity: Date.now(),
            waitingForPassword: false,
            credentialsComplete: true,
-           loginSource: "APPLE",
          });
         
         // Salvar dados localmente para retry
