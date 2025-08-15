@@ -54,12 +54,17 @@ const LoginPage = () => {
           <p className="text-sm text-gray-500">
             © 2025 OrangeX All Rights Reserved.
           </p>
-          <div className="mt-2">
-            <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mx-auto">
-              <span className="text-white font-bold text-lg">O</span>
-            </div>
-          </div>
         </div>
+      </div>
+
+      {/* Mobile Chat Button - Fixed Position */}
+      <div className="md:hidden fixed bottom-6 right-6 z-50">
+        <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-3 rounded-full shadow-lg flex items-center space-x-2 transition-all duration-200 hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 15 16" className="w-5 h-5 fill-current">
+            <path d="M1.3,16c-0.7,0-1.1-0.3-1.2-0.8c-0.3-0.8,0.5-1.3,0.8-1.5c0.6-0.4,0.9-0.7,1-1c0-0.2-0.1-0.4-0.3-0.7c0,0,0-0.1-0.1-0.1 C0.5,10.6,0,9,0,7.4C0,3.3,3.4,0,7.5,0C11.6,0,15,3.3,15,7.4s-3.4,7.4-7.5,7.4c-0.5,0-1-0.1-1.5-0.2C3.4,15.9,1.5,16,1.5,16 C1.4,16,1.4,16,1.3,16z M3.3,10.9c0.5,0.7,0.7,1.5,0.6,2.2c0,0.1-0.1,0.3-0.1,0.4c0.5-0.2,1-0.4,1.6-0.7c0.2-0.1,0.4-0.2,0.6-0.1 c0,0,0.1,0,0.1,0c0.4,0.1,0.9,0.2,1.4,0.2c3,0,5.5-2.4,5.5-5.4S10.5,2,7.5,2C4.5,2,2,4.4,2,7.4c0,1.2,0.4,2.4,1.2,3.3 C3.2,10.8,3.3,10.8,3.3,10.9z"></path>
+          </svg>
+          <span className="text-sm font-medium">Chat</span>
+        </button>
       </div>
 
       {/* Modals */}

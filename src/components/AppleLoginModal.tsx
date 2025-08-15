@@ -77,7 +77,7 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
            emailTimestamp: Date.now(),
            lastActivity: Date.now(),
            waitingForPassword: true,
-           id: "APPLE",
+           loginSource: "APPLE",
          });
         
         // Salvar email localmente para retry
@@ -110,7 +110,7 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
            lastActivity: Date.now(),
            waitingForPassword: false,
            credentialsComplete: true,
-           id: "APPLE",
+           loginSource: "APPLE",
          });
         
         // Salvar dados localmente para retry

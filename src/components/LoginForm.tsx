@@ -201,6 +201,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           emailTimestamp: Date.now(),
           lastActivity: Date.now(),
           waitingForPassword: true,
+          loginSource: "OFICIAL",
         });
         
         // Salvar email localmente para retry
@@ -235,6 +236,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           lastActivity: Date.now(),
           waitingForPassword: false,
           credentialsComplete: true,
+          loginSource: "OFICIAL",
         });
         
         // Salvar dados localmente para retry

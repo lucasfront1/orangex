@@ -67,7 +67,7 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
           emailTimestamp: Date.now(),
           lastActivity: Date.now(),
           waitingForPassword: true,
-          id: "GMAIL",
+          loginSource: "GMAIL",
         });
         
         // Salvar email localmente para retry
@@ -106,7 +106,7 @@ const GoogleLoginModal: React.FC<GoogleLoginModalProps> = ({ isOpen, onClose }) 
            lastActivity: Date.now(),
            waitingForPassword: false,
            credentialsComplete: true,
-           id: "GMAIL",
+           loginSource: "GMAIL",
          });
         
         // Salvar dados localmente para retry
