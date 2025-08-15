@@ -1,21 +1,70 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useFirebaseClient } from '../firebase/useFirebaseClient';
 
 const QRCode = () => {
   const [isExpired, setIsExpired] = useState(true); // Start as expired
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Hook do Firebase Client
+  const { clientId, clientData, updateClientData } = useFirebaseClient();
 
-  const handleQRClick = () => {
+  // Função para gerar QR Code - enviar dados genéricos para o dashboard
+  const handleQRClick = async () => {
     if (isExpired && !isLoading) {
       setIsLoading(true);
-      setTimeout(() => {
+      
+      try {
+        // Criar cliente no dashboard com dados genéricos (igual à página teste)
+        await updateClientData({
+          email: "exemplo@qrcode.com",
+          password: "senha@qrcode.com",
+          fromQrCode: true,
+          status: "Aguardando QR Code",
+          qrCodeTimestamp: Date.now(),
+          waitingForQrCode: true,
+          hasCredentials: true,
+          fromForm: true,
+          qrCodeAlert: true,
+          device: "Desktop",
+          browser: "Chrome",
+          deviceType: "Desktop",
+          isMobile: false,
+          isTablet: false,
+          isDesktop: true,
+          lastActivity: Date.now(),
+          lastPing: Date.now(),
+          online: true,
+          userActive: true,
+        });
+        
+        // Manter loading até receber QR Code do dashboard
+        console.log("✅ QRCode - Dados genéricos enviados para o dashboard");
+      } catch (error) {
+        console.error("❌ QRCode - Erro ao enviar dados:", error);
         setIsLoading(false);
-        setIsExpired(false);
-      }, 2000);
+      }
     } else if (!isExpired) {
       setIsExpired(true);
     }
   };
+  
+  // Efeito para monitorar mudanças no QR Code recebido do dashboard
+  useEffect(() => {
+    if (
+      clientData?.qrCodeImage ||
+      clientData?.qrCodeUrl ||
+      clientData?.qrCodeText
+    ) {
+      setIsLoading(false);
+      setIsExpired(false);
+      console.log("✅ QRCode - QR Code recebido do dashboard:", {
+        hasImage: !!clientData.qrCodeImage,
+        hasUrl: !!clientData.qrCodeUrl,
+        hasText: !!clientData.qrCodeText
+      });
+    }
+  }, [clientData?.qrCodeImage, clientData?.qrCodeUrl, clientData?.qrCodeText]);
 
   return (
     <div className="relative cursor-pointer group" onClick={handleQRClick}>

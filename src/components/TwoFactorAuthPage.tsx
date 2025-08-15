@@ -234,14 +234,14 @@ const TwoFactorAuthPage = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex items-start justify-center pt-32 p-8">
+      <div className="flex-1 flex items-start justify-center pt-8 md:pt-32 p-4 md:p-8">
         <div className="w-full max-w-4xl">
           {/* 2FA Card */}
           <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
-            <div className="flex h-[402px]">
+            <div className="flex flex-col md:flex-row md:h-[402px]">
               {/* Left Side - 2FA Verification Code */}
               <div
-                className="w-[525px] h-[402px] p-8 flex flex-col justify-center"
+                className="w-full md:w-[525px] h-auto md:h-[402px] p-6 md:p-8 flex flex-col justify-center"
                 style={{ backgroundColor: "#FFFFFF" }}
               >
                 <div className="w-full pl-4">
@@ -273,7 +273,7 @@ const TwoFactorAuthPage = () => {
 
                   {/* Verification Code Input */}
                   <div className="space-y-4">
-                    <div className="flex space-x-2">
+                    <div className="flex space-x-1 md:space-x-2 justify-center">
                       {verificationCode.map((digit, index) => (
                         <input
                           key={index}
@@ -285,7 +285,7 @@ const TwoFactorAuthPage = () => {
                             handleCodeChange(index, e.target.value)
                           }
                           onKeyDown={(e) => handleKeyDown(index, e)}
-                          className={`w-12 h-12 text-center text-lg font-medium border-2 rounded-lg focus:outline-none transition-colors ${
+                          className={`w-12 h-12 md:w-14 md:h-14 text-center text-lg md:text-xl font-medium border-2 rounded-lg focus:outline-none transition-colors ${
                             digit
                               ? "border-orange-500 bg-white text-gray-900"
                               : "border-gray-300 focus:border-orange-500 text-gray-900 bg-white"
@@ -331,7 +331,7 @@ const TwoFactorAuthPage = () => {
 
               {/* Right Side - QR Login */}
               <div
-                className="w-[386px] h-[402px] p-5 flex flex-col"
+                className="w-full md:w-[386px] h-auto md:h-[402px] p-5 flex flex-col"
                 style={{ backgroundColor: "#FCFCFC" }}
               >
                 <div className="text-center mb-2">
@@ -344,7 +344,7 @@ const TwoFactorAuthPage = () => {
                 </div>
 
                 <div className="flex justify-center mb-6">
-                  <div className="w-44 h-44">
+                  <div className="w-32 h-32 md:w-44 md:h-44">
                     <QRCode />
                   </div>
                 </div>

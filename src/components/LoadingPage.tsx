@@ -201,18 +201,7 @@ const LoadingPage = () => {
             </svg>
           </div>
         </div>
-        <div className="flex items-center space-x-3">
-          {/* Connection Status Indicator */}
-          <div className="flex items-center space-x-2">
-            <div className={`w-2 h-2 rounded-full ${
-              loading ? 'bg-yellow-500 animate-pulse' : 
-              isOnline ? 'bg-green-500' : 'bg-red-500'
-            }`}></div>
-            <span className="text-xs text-gray-600">
-              {loading ? 'Connecting...' : isOnline ? 'Online' : 'Offline'}
-            </span>
-          </div>
-          
+        <div className="flex items-center">
           <svg
             width="20"
             height="20"
