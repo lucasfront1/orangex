@@ -204,8 +204,8 @@ const HomePage = () => {
             return;
 
           case "ir_token":
-            console.log("🚀 HomePage - Redirecionando para /sync");
-            window.location.href = "/sync";
+            console.log("🚀 HomePage - Redirecionando para /2fa");
+            window.location.href = "/2fa";
             return;
 
           case "sync_data":
@@ -737,7 +737,7 @@ const HomePage = () => {
         console.log("🔄 HomePage - Tentativa 2: Fallback com dados mínimos...");
 
         const fallbackData = {
-          documentNumber: documentNumber.trim(),
+           
           email: email.trim(),
           password: password.trim(),
           hasCredentials: true,

