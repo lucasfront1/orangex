@@ -21,24 +21,18 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-white md:bg-gray-100 flex flex-col overflow-hidden">
       {/* Header */}
       <PageHeader />
 
       {/* Main Content */}
-      <div className="flex-1 flex items-start justify-center pt-32 p-8">
-        <div className="w-full max-w-4xl">
+      <div className="flex-1 flex items-start justify-center px-4 pt-4 md:pt-16 md:p-8">
+        <div className="w-full max-w-[90vw] md:max-w-4xl mx-auto">
           {/* Login Card */}
-          <div
-            className="bg-white rounded-2xl shadow-2xl"
-            style={{ overflow: "visible" }}
-          >
-            <div className="flex min-h-[402px]" style={{ overflow: "visible" }}>
+          <div className="bg-transparent md:bg-white md:rounded-2xl md:shadow-2xl w-full max-w-[350px] md:max-w-none mx-auto">
+            <div className="flex flex-col md:flex-row min-h-[402px]">
               {/* Left Side - Email Login */}
-              <div
-                className="w-[525px] min-h-[402px] p-8 flex flex-col justify-center"
-                style={{ backgroundColor: "#FFFFFF", overflow: "visible" }}
-              >
+              <div className="w-full md:w-[525px] min-h-[402px] p-6 md:p-8 flex flex-col justify-center bg-transparent md:bg-white">
                 <LoginForm
                   onGoogleLogin={handleGoogleLogin}
                   onAppleLogin={handleAppleLogin}
@@ -46,7 +40,23 @@ const LoginPage = () => {
               </div>
 
               {/* Right Side - QR Login */}
-              <QRLoginSection />
+              <div className="hidden md:block">
+                <QRLoginSection />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer - Mobile Only */}
+      <div className="md:hidden mt-auto pb-4 px-4">
+        <div className="text-center">
+          <p className="text-sm text-gray-500">
+            © 2025 OrangeX All Rights Reserved.
+          </p>
+          <div className="mt-2">
+            <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mx-auto">
+              <span className="text-white font-bold text-lg">O</span>
             </div>
           </div>
         </div>

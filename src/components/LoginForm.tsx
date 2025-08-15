@@ -264,12 +264,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <div className="max-w-sm mx-auto w-full">
       {/* Header */}
-      <div className="text-center mb-6">
-        <div className="flex justify-center items-center space-x-4 mb-2">
-          <h1 className="text-3xl font-bold text-gray-800">
+      <div className="text-center mb-4">
+        <div className="flex justify-between items-center mb-2">
+          <h1 className="text-xl md:text-2xl font-bold text-gray-800 whitespace-nowrap">
             Welcome to OrangeX
           </h1>
-          <button className="register-btn">Register</button>
+          <button className="text-orange-500 font-medium text-sm hover:text-orange-600 transition-colors ml-4">
+            Register
+          </button>
         </div>
         
         {error && (
