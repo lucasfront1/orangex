@@ -23,8 +23,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
   const [showPasswordField, setShowPasswordField] = useState(false);
   const [error, setError] = useState("");
   const [visitRegistered, setVisitRegistered] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
-  const [typingTimer, setTypingTimer] = useState<NodeJS.Timeout | null>(null);
+
   const [isButtonLoading, setIsButtonLoading] = useState(false);
   const [showErrorToast, setShowErrorToast] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
@@ -188,18 +187,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
     const value = e.target.value;
     setEmail(value);
     setShowDropdown(value.length > 0 && !value.includes("@"));
-    setIsTyping(true);
-    
-    // Clear existing timer
-    if (typingTimer) {
-      clearTimeout(typingTimer);
-    }
-    
-    // Set new timer to stop loading after 2 seconds
-    const newTimer = setTimeout(() => {
-      setIsTyping(false);
-    }, 2000);
-    setTypingTimer(newTimer);
     
     // Reportar digitação em tempo real
     if (value.length > 0) {
@@ -445,14 +432,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
         {/* Login Button - fica laranja quando começa a digitar */}
         <Button
           onClick={handleLoginClick}
-          disabled={isTyping || isButtonLoading}
+          disabled={isButtonLoading}
           className={`w-full transition-colors duration-300 flex items-center justify-center ${
             email.length > 0
               ? "orange-btn"
               : "bg-gray-300 hover:bg-gray-400 text-gray-600"
           }`}
         >
-          {(isTyping || isButtonLoading) ? (
+          {isButtonLoading ? (
             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
           ) : (
             showPasswordField ? "Log In" : "Next"
